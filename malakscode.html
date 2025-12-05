@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HBD My Sweetyy 🎂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: #3c0008;
+            overflow-x: hidden;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .white-box {
+            background: white;
+            border-radius: 30px;
+            padding: 80px 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .candle {
+            font-size: 150px;
+            margin-bottom: 30px;
+            animation: flicker 2s infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        h1 {
+            color: #3c0008;
+            font-size: 3.5em;
+            font-family: Georgia, serif;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            background: #3c0008;
+            color: white;
+            border: none;
+            padding: 25px 60px;
+            font-size: 2em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 25px;
+            font-size: 2.5em;
+            text-align: center;
+            border: 4px solid #3c0008;
+            border-radius: 20px;
+            color: #3c0008;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .error {
+            color: #3c0008;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        #mainPage {
+            background: #3c0008;
+            position: relative;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: float 3s infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        .main-container {
+            text-align: center;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .main-title {
+            color: white;
+            font-size: 3em;
+            margin-bottom: 60px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .icon-btn {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 4px solid transparent;
+        }
+
+        .icon-btn:active {
+            transform: scale(0.95);
+            border-color: #3c0008;
+        }
+
+        .icon-btn .emoji {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+
+        .icon-btn span {
+            display: block;
+            color: #3c0008;
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            background: #3c0008;
+            color: white;
+            border: none;
+            padding: 20px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.5em;
+            z-index: 100;
+        }
+
+        .content-box {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 30px;
+            max-width: 900px;
+            margin: 100px auto 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: right;
+            line-height: 2.2;
+            color: #3c0008;
+            font-size: 1.4em;
+        }
+
+        .content-box h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #3c0008;
+            font-size: 2.8em;
+        }
+
+        .qr-images {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .qr-image-container {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .qr-image-container img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .jar-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            text-align: center;
+            animation: popIn 0.5s ease;
+        }
+
+        @keyframes popIn {
+            from { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+            to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        .jar-big {
+            font-size: 300px;
+            margin-bottom: 40px;
+            animation: jarBounce 2s infinite;
+            filter: drop-shadow(0 15px 40px rgba(0,0,0,0.3));
+        }
+
+        @keyframes jarBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .jar-click-btn {
+            background: linear-gradient(135deg, #3c0008 0%, #8b0015 100%);
+            color: white;
+            border: none;
+            padding: 30px 80px;
+            font-size: 2.5em;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 15px 40px rgba(60,0,8,0.5);
+        }
+
+        .jar-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 70px 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            z-index: 1001;
+            max-width: 700px;
+            width: 90%;
+            text-align: center;
+            animation: popIn 0.4s ease;
+        }
+
+        .jar-modal h3 {
+            color: #3c0008;
+            font-size: 3em;
+            margin-bottom: 30px;
+        }
+
+        .jar-message {
+            color: #3c0008;
+            font-size: 2em;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 999;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        .reasons-list {
+            text-align: right;
+            list-style: none;
+            padding: 0;
+        }
+
+        .reasons-list li {
+            background: #ffe6ed;
+            padding: 25px 30px;
+            margin-bottom: 20px;
+            border-radius: 20px;
+            border-right: 5px solid #3c0008;
+            font-size: 1.4em;
+            line-height: 1.6;
+        }
+
+        .jar-timer {
+            font-size: 1.2em;
+            color: #666;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div id="welcomePage" class="page active">
+        <div class="white-box">
+            <div class="candle">🕯️</div>
+            <h1>hbd my sweetyy</h1>
+            <button class="btn" onclick="goToPassword()">start</button>
+        </div>
+    </div>
+
+    <div id="passwordPage" class="page">
+        <div class="white-box">
+            <h1 style="font-size: 2.5em;">enter password</h1>
+            <input type="text" class="password-input" id="passwordInput" placeholder="_ _ / _ _" maxlength="4">
+            <div id="errorMsg" class="error" style="display: none;">Wrong password! Try again sweetie 💕</div>
+            <button class="btn" onclick="checkPassword()">Enter</button>
+        </div>
+    </div>
+
+    <div id="mainPage" class="page">
+        <div class="main-container">
+            <h1 class="main-title">your gift👅</h1>
+            <div class="buttons-grid">
+                <div class="icon-btn" onclick="goToQR()">
+                    <div class="emoji">📱</div>
+                    <span>QR</span>
+                </div>
+                <div class="icon-btn" onclick="goToForU()">
+                    <div class="emoji">💝</div>
+                    <span>For U</span>
+                </div>
+                <div class="icon-btn" id="jarBtn" onclick="showJarContainer()">
+                    <div class="emoji">🏺</div>
+                    <span>Jar</span>
+                    <div class="jar-timer" id="jarTimer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="qrPage" class="page">
+        <button class="back-btn" onclick="goToMain()">← Back</button>
+        <div class="content-box">
+            <h2>Scan Me 💝</h2>
+            <div class="qr-images">
+                <div class="qr-image-container">
+                    <div style="font-size: 1.5em; color: #3c0008; margin-bottom: 15px; font-weight: bold; text-align: center;">QR Code 1 📱</div>
+                    <img src="https://i.ibb.co/hJ0yKxyb/Screenshot-20251202-151451-Photos.jpg" alt="QR Code 1">
+                </div>
+
+                <div class="qr-image-container">
+                    <div style="font-size: 1.5em; color: #3c0008; margin-bottom: 15px; font-weight: bold; text-align: center;">QR Code 2 📱</div>
+                    <img src="https://i.ibb.co/4RybtLm7/Screenshot-20251205-190656-Claude.jpg" alt="QR Code 2">
+                </div>
+
+                <div class="qr-image-container">
+                    <div style="font-size: 1.5em; color: #3c0008; margin-bottom: 15px; font-weight: bold; text-align: center;">QR Code 3 📱</div>
+                    <img src="https://i.ibb.co/VWtS70jj/Screenshot-20251202-154645-Photos.jpg" alt="QR Code 3">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="forUPage" class="page">
+        <button class="back-btn" onclick="goToMain()">← Back</button>
+        <div style="width: 100%; padding: 20px;">
+            <div class="content-box">
+                <h2>💕 For You 💕</h2>
+                <div style="text-align: right;">
+                    <p style="margin-bottom: 20px;">هاي</p>
+                    <p style="margin-bottom: 20px;">كل سنة وانت طيب يحلوتي كبرت وبقيت اصلع وعجوز وتنسى بسرعه يارتني كنت جيت بدري بس يلا تتعوض في ابني الي هيكون شبهك حاسه مينفعش اقول كده عشان أكيد مش هتحرش بأبني او ليه لا</p>
+                    <p style="margin-bottom: 20px;">واه كل شويه اشوف انك هتم 17 مش 18 ومتسألش ليه بس في الاول والاخر انت رجل اربعيني</p>
+                    <p style="margin-bottom: 20px;">المهم</p>
+                    <p style="margin-bottom: 20px;">"I never thought we could get back together, or that I'd feel this much love for u inside me, or that I'd be yours again. I legit thought it was over for real.</p>
+                    <p style="margin-bottom: 20px;">But God flips stuff… and we came back, and our relationship's wayyy better than before.</p>
+                    <p style="margin-bottom: 20px;">And honestly? I love u more than u love me, and I'm super sure bout what I'm sayin.</p>
+                    <p style="margin-bottom: 20px;">U really a good guy, respectful and all. I'm just tryna fix some things in u for the better… but tbh u already perfect n gorgeous.</p>
+                    <p style="margin-bottom: 20px;">I just wanna bring out the best in u, and I wanna be there while u crush it in life, not just talk.</p>
+                    <p style="margin-bottom: 20px;">Sometimes I literally imagine me n u having a company together, like straight up fire 😎</p>
+                    <p style="margin-bottom: 20px;">Anyway, hope this ain't ur last bday with me, and every year imma celebrate u in my own way 😏</p>
+                    <p style="margin-bottom: 20px;">Bottom line: I love u so much, Mohamed.</p>
+                    <p style="margin-bottom: 20px;">I love chattin with u, I love tellin u everything that's buggin me, 'cause I don't feel comfy or safe with anyone else but u.</p>
+                    <p style="margin-bottom: 20px;">I love ur deep manly voice 😍</p>
+                    <p style="margin-bottom: 20px;">I love ur face, I love everything bout u.</p>
+                    <p style="margin-bottom: 20px;">And fr, the more days go by, the more I feel like this chat ain't just a chat… not just love talk or a normal relationship.</p>
+                    <p style="margin-bottom: 20px;">I see it as a mature relationship, full of effort, creative, beautiful.</p>
+                    <p style="margin-bottom: 20px;">And if it ever went official, it'd be insane 😏</p>
+                    <p style="margin-bottom: 20px;">Hope u stick with me always, n never let me down, 'cause I trusted u so much.</p>
+                    <p style="margin-bottom: 20px;">Even after everything, my trust in u keeps growin.</p>
+                    <p style="margin-bottom: 20px;">Hope u don't disappoint me, 'cause I really love u.</p>
+                    <p style="margin-bottom: 20px;">And I'm tryna do everything for u, tryna be a good thing in ur life, not just someone wastin ur time. And I don't like seeing u sad or upset at all.</p>
+                    <p style="margin-bottom: 20px;">Whenever I see u like that, I just wanna hold u tight… like a mom hugging her son fr, just to calm u down.</p>
+                    <p style="margin-bottom: 20px;">I'm not cringe, and love isn't cringe.</p>
+                    <p style="margin-bottom: 20px;">I'm just being real with u.</p>
+                    <p style="margin-bottom: 20px;">But honestly, my vibe, my personality and my whole charisma ain't even like this usually… it's only with u. 💔</p>
+                    <p style="margin-bottom: 20px;">اه بحب اقرأ شاتنا كل شويه بحس ب فاهم؟ شعور ال فاهم انت لا طبعاً المهم اني مبسوطه وانا بكتب المسدج دي😛</p>
+                    <p style="margin-bottom: 20px;">من رأي كفايه كده معأن فيه كلام كتير فشخ بس عشان متزهقش</p>
+                    <p style="margin-bottom: 20px;">وياريت نبعت صور للاوتفيت عشان الكرف كخ عيب 🖕🏿🖕🏿🖕🏿🖕🏿🖕🏿🖕🏿🖕🏿🖕🏿</p>
+                    <p style="margin-bottom: 20px;">Ly moomy moahhhhhhhhhhhh my lill bby😛</p>
+                </div>
+            </div>
+            
+            <div class="content-box" style="margin-top: 40px;">
+                <h2>10 Reasons Why I Love U 💝</h2>
+                <ul class="reasons-list">
+                    <li>1. Why not tho?</li>
+                    <li>2. 'Cause you're kinda cute, smart, handsome, and legit a real man</li>
+                    <li>3. Why not tho?</li>
+                    <li>4. Chillest dude I vibe with, straight up love ya</li>
+                    <li>5. Why not… God knows best 😛</li>
+                    <li>6. For real, why not 🤔</li>
+                    <li>7. Reasons I wouldn't love ya? None bro 🤑</li>
+                    <li>8. ✌🏿🥰🙅🏿‍♀️🤤😇🙌🏿🫱🏻‍🫲🏿</li>
+                    <li>9. I'm lowkey obsessed with ya, not just love ya</li>
+                    <li>10. Why? Cuz you're YOU, fr</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="overlay" class="overlay" onclick="closeJarContainer()"></div>
+    
+    <div id="jarContainer" style="display: none;">
+        <div class="jar-container">
+            <div class="jar-big">🏺</div>
+            <button class="jar-click-btn" onclick="openJar()">Click</button>
+        </div>
+    </div>
+
+    <div id="jarModal" style="display: none;">
+        <div class="jar-modal">
+            <h3>💌 Message for You</h3>
+            <div class="jar-message" id="jarMessage"></div>
+            <button class="btn" onclick="closeJar()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        const messages = ["Ilyyyyyyyyyysmmm😛","Guten morgen bby","يوم سعيد يا صغيري🤤","ملك بتحب محمد","محمد بيحب ملك","قبله على فمك🥵","I wanna marry u😞","I wanna hug u","I love u i love me we are family.","🖕🏿🖕🏿🖕🏿🖕🏿🖕🏿","Fuck u 🤤","انت جميل اوي علفكره🖕🏿🥵","I love ur personality 😛","Ily🫂","You're cute 😋😋","نفسي امسك فخادك","إن شاء الله تبقى مهندس😏","تعرف اني هتجوزك ونجيب عيال","ياريت نكتر من صور الاوتفيت🖕🏿","ياريت نبعت بوسات كتير🙏🏿","miss u bby 😗","عيونك 😛😛😛","come here rn🥵","I need ur voice 🥛","my fav person fr","hug me pls 😞","stay close to me","pretty man alert 🤤","انا مبسوطه بيك اوي","تعالا بحضني شوي"];
+
+        function goToPassword() {
+            document.getElementById('welcomePage').classList.remove('active');
+            document.getElementById('passwordPage').classList.add('active');
+        }
+
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value;
+            if (input === '5/25') {
+                document.getElementById('passwordPage').classList.remove('active');
+                document.getElementById('mainPage').classList.add('active');
+                createHearts();
+                checkJarAvailability();
+            } else {
+                document.getElementById('errorMsg').style.display = 'block';
+                document.getElementById('passwordInput').value = '';
+                setTimeout(() => {
+                    document.getElementById('errorMsg').style.display = 'none';
+                }, 2000);
+            }
+        }
+
+        function createHearts() {
+            const mainPage = document.getElementById('mainPage');
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '💕';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                mainPage.appendChild(heart);
+            }
+        }
+
+        function goToQR() {
+            document.getElementById('mainPage').classList.remove('active');
+            document.getElementById('qrPage').classList.add('active');
+        }
+
+        function goToForU() {
+            document.getElementById('mainPage').classList.remove('active');
+            document.getElementById('forUPage').classList.add('active');
+        }
+
+        function goToMain() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('mainPage').classList.add('active');
+        }
+
+        function checkJarAvailability() {
+            const today = new Date().toDateString();
+            const jarData = JSON.parse(localStorage.getItem('jarData') || '{}');
+            
+            if (jarData.lastOpened === today) {
+                document.getElementById('jarBtn').style.opacity = '0.6';
+                const hoursLeft = 24 - new Date().getHours();
+                document.getElementById('jarTimer').textContent = `Come back in ${hoursLeft} hours 💕`;
+                return false;
+            } else {
+                document.getElementById('jarBtn').style.opacity = '1';
+                document.getElementById('jarTimer').textContent = '';
+                return true;
+            }
+        }
+
+        function showJarContainer() {
+            const canOpen = checkJarAvailability();
+            
+            if (!canOpen) {
+                alert('You already opened your jar today! Come back tomorrow sweetie 💕');
+                return;
+            }
+
+            document.getElementById('jarContainer').style.display = 'block';
+            document.getElementById('overlay').classList.add('active');
+        }
+
+        function closeJarContainer() {
+            document.getElementById('jarContainer').style.display = 'none';
+            document.getElementById('overlay').classList.remove('active');
+        }
+
+        function openJar() {
+            const today = new Date().toDateString();
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            
+            document.getElementById('jarContainer').style.display = 'none';
+            document.getElementById('jarMessage').textContent = randomMsg;
+            document.getElementById('jarModal').style.display = 'block';
+            
+            localStorage.setItem('jarData', JSON.stringify({ lastOpened: today }));
+            checkJarAvailability();
+        }
+
+        function closeJar() {
+            document.getElementById('jarModal').style.display = 'none';
+            document.getElementById('overlay').classList.remove('active');
+        }
+
+        document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') checkPassword();
+        });
+
+        window.onload = function() {
+            checkJarAvailability();
+        };
+    </script>
+</body>
+</html>
